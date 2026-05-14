@@ -1,0 +1,13 @@
+{
+  "name": "telegram-status",
+  "version": "1.0.0",
+  "description": "Controlla lo stato online di un contatto Telegram",
+  "main": "status.js",
+  "scripts": {
+    "start": "node status.js"
+  },
+  "dependencies": {
+    "telegram": "^2.0.0",
+    "playwright": "^1.44.0"
+  }
+}

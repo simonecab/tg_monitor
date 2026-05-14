@@ -1,0 +1,5 @@
+node_modules/
+tg-config.json
+bot-config.json
+.gramjs-session
+.telegram-session/
