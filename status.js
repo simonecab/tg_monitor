@@ -164,6 +164,11 @@ async function main() {
   await notify(lastStatus, false);
   console.log('In ascolto per cambi di stato. Ctrl+C per uscire.\n');
 
+  const timer = setInterval(() => {
+    const icon = lastStatus === 'online' ? '🟢' : '⚫';
+    console.log(`[${new Date().toLocaleTimeString()}] ${name}: ${lastStatus} ${icon}`);
+  }, 10000);
+
   client.addEventHandler(async (update) => {
     if (update.userId?.toString() !== contactId) return;
     const newStatus = formatStatus(update.status);
@@ -174,6 +179,7 @@ async function main() {
   }, new Raw({ types: [Api.UpdateUserStatus] }));
 
   process.on('SIGINT', async () => {
+    clearInterval(timer);
     console.log('\nInterrotto.');
     await client.disconnect();
     process.exit(0);
